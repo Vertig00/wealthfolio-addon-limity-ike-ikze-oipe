@@ -1,0 +1,31 @@
+{
+  "name": "limity-ike-ikze-oipe",
+  "version": "1.0.0",
+  "description": "Wealthfolio addon: roczne limity wpłat IKE, IKZE, OIPE",
+  "type": "module",
+  "main": "dist/addon.js",
+  "license": "MIT",
+  "scripts": {
+    "dev:server": "wealthfolio-addon dev",
+    "build": "vite build",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "bundle": "npm run build && tar -a -c -f limity-ike-ikze-oipe.zip manifest.json dist README.md"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "@wealthfolio/addon-sdk": "^3.14.1",
+    "@wealthfolio/ui": "^3.14.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "@wealthfolio/addon-dev-tools": "^3.14.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.7",
+    "vitest": "^3.2.0"
+  }
+}

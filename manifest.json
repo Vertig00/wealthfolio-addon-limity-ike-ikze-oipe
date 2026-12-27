@@ -1,0 +1,48 @@
+{
+  "id": "limity-ike-ikze-oipe",
+  "name": "Limity IKE / IKZE / OIPE",
+  "version": "1.0.0",
+  "description": "Roczne limity wpłat na IKE, IKZE i OIPE zapisywane jako contribution limits",
+  "author": "Vertig0",
+  "main": "dist/addon.js",
+  "sdkVersion": "3.14.1",
+  "minWealthfolioVersion": "3.14.0",
+  "enabled": true,
+  "network": {
+    "allowedHosts": ["knf.gov.pl"]
+  },
+  "contributes": {
+    "routes": [{ "id": "limity-ike-ikze-oipe" }],
+    "links": {
+      "sidebar": [
+        {
+          "id": "limity-ike-ikze-oipe",
+          "route": "limity-ike-ikze-oipe",
+          "label": "Limity IKE/IKZE/OIPE",
+          "icon": "squares-four",
+          "order": 100
+        }
+      ]
+    }
+  },
+  "permissions": [
+    {
+      "category": "network",
+      "functions": ["request"],
+      "purpose": "Pobranie rocznych limitów wpłat ze stron KNF"
+    },
+    {
+      "category": "contribution-limits",
+      "functions": ["getAll", "create", "update"],
+      "purpose": "Zapisanie rocznych limitów IKE, IKZE i OIPE jako contribution limits"
+    }
+  ],
+  "hostDependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "@wealthfolio/addon-sdk": "^3.14.1",
+    "@wealthfolio/ui": "^3.14.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "license": "MIT"
+}
